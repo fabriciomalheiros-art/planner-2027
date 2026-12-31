@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B10">
+<meta name="robots" content="noindex">
+<title>Seu planner · Meu 2027</title>
+<link rel="icon" href="app/icones/icone-192.png">
+<link rel="stylesheet" href="app/fonts/fonts.css">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.ola{padding:24px 0 8px;max-width:760px}
+.ola h1{font-size:clamp(32px,6vw,52px);font-weight:300;line-height:1.05;margin:14px 0 10px}
+.ola p{color:#D4D4D8;font-size:17px;margin:0}
+.op{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 0}
+.op .card{display:flex;flex-direction:column;gap:10px}
+.op h2{font-size:19px}
+.op p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.op .btn{width:100%}
+.n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--grad);font:700 14px Montserrat,sans-serif}
+.passos{margin:30px 0 0}
+.passos h2{font-size:20px;margin-bottom:10px}
+.passos ol{margin:0;padding-left:20px;color:#D4D4D8}
+.passos li{margin:6px 0}
+.cx{margin-top:12px;position:relative}
+.cx pre{margin:0;max-height:240px;overflow:auto;padding:14px;border-radius:12px;background:rgba(0,0,0,.4);border:1px solid var(--borda);font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;color:#E4E4E7}
+.ok{color:#C4B5FD;font-size:14px;min-height:20px}
+@media (max-width:880px){.op{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header class="top"><span class="logo">27</span><b>Meu 2027</b></header>
+
+  <section class="ola">
+    <span class="selo">Acesso liberado</span>
+    <h1 id="tit">Seu 2027 começa agora.</h1>
+    <p>Escolha como quer usar. Pode usar os três: os dados ficam guardados no seu próprio aparelho.</p>
+  </section>
+
+  <section class="op">
+    <div class="card">
+      <span class="n">1</span>
+      <h2>Usar no celular</h2>
+      <p>Abre no navegador e dá para instalar como app na tela inicial. Funciona até sem internet depois da primeira vez.</p>
+      <a class="btn" href="app/" id="abrir">Abrir o planner</a>
+    </div>
+    <div class="card">
+      <span class="n">2</span>
+      <h2>Baixar o arquivo</h2>
+      <p>Um arquivo só, leve, para abrir no computador com dois cliques. Ótimo para guardar ou editar.</p>
+      <a class="btn sec" href="download/meu-planner-2027.html" download="meu-planner-2027.html" id="baixar">Baixar o arquivo</a>
+    </div>
+    <div class="card">
+      <span class="n">3</span>
+      <h2>Pegar o prompt</h2>
+      <p>Cole no Claude e ele monta um planner parecido, do seu jeito. Depois é só pedir ajustes.</p>
+      <button class="btn sec" type="button" id="copiar">Copiar o prompt</button>
+      <span class="ok" id="okc" role="status"></span>
+    </div>
+  </section>
+
+  <section class="card cx" aria-labelledby="pt">
+    <h2 id="pt" style="font-size:17px">O prompt</h2>
+    <pre id="prompt">Carregando...</pre>
+    <p class="peq" style="margin:10px 0 0">Também dá para <a href="download/prompt.txt" download="prompt-meu-2027.txt">baixar o prompt em .txt</a>.</p>
+  </section>
+
+  <section class="card passos">
+    <h2>Como instalar no celular</h2>
+    <ol>
+      <li><b>iPhone:</b> abra o planner no Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início".</li>
+      <li><b>Android:</b> abra no Chrome, toque nos três pontinhos e depois em "Instalar app" ou "Adicionar à tela inicial".</li>
+      <li>Faça um backup de vez em quando pelo botão no fim da página do planner. Seus dados ficam só no seu aparelho.</li>
+    </ol>
+  </section>
+
+  <footer class="rod">
+    <p>Planner criado por <a href="https://www.instagram.com/fabriciomenezes.ia/" target="_blank" rel="noopener">Fabricio Menezes · @fabriciomenezes.ia</a></p>
+    <p><a href="privacidade.html">Política de privacidade</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  try { var n = sessionStorage.getItem('p27.nome'); if (n) document.getElementById('tit').textContent = n.slice(0, 30) + ', seu 2027 começa agora.'; } catch(_){}
+  var pre = document.getElementById('prompt'), okc = document.getElementById('okc'), texto = '';
+  fetch('download/prompt.txt').then(function(r){ if (!r.ok) throw 0; return r.text(); }).then(function(t){ texto = t; pre.textContent = t; }, function(){ pre.textContent = 'Não consegui carregar o prompt. Use o link para baixar em .txt.'; });
+  function velho(t){
+    var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand('copy'); } catch(_){} a.remove(); return ok;
+  }
+  document.getElementById('copiar').addEventListener('click', function(){
+    if (!texto) { okc.textContent = 'O prompt ainda está carregando.'; return; }
+    var feito = function(){ okc.textContent = 'Copiado! Agora é só colar no Claude.'; };
+    var falhou = function(){ if (velho(texto)) feito(); else okc.textContent = 'Não deu para copiar. Selecione o texto abaixo.'; };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(feito, falhou); else falhou();
+  });
+})();
+</script>
+</body>
+</html>

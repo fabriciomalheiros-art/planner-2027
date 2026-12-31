@@ -1,0 +1,58 @@
+/**
+ * Recebe os cadastros da página do Meu 2027 e grava na aba "Leads" desta planilha.
+ * Como instalar: veja PASSOS.md (Extensões > Apps Script, colar, Implantar como app da Web).
+ */
+var ABA = 'Leads';
+var COLUNAS = ['Data', 'Nome', 'E-mail', 'WhatsApp', 'Origem', 'Página'];
+
+function doPost(e) {
+  var p = (e && e.parameter) || {};
+  var nome = limpa(p.nome, 60);
+  var email = limpa(p.email, 120).toLowerCase();
+  var whats = String(p.whatsapp || '').replace(/\D/g, '').slice(0, 13);
+  if (nome.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return resposta('invalido');
+
+  var trava = LockService.getScriptLock();
+  trava.waitLock(10000);
+  try {
+    var aba = pegaAba();
+    var n = aba.getLastRow();
+    if (n > 1) {
+      var emails = aba.getRange(2, 3, n - 1, 1).getValues();
+      for (var i = 0; i < emails.length; i++) {
+        if (String(emails[i][0]).toLowerCase() === email) return resposta('repetido');
+      }
+    }
+    aba.appendRow([new Date(), nome, email, whats, limpa(p.origem, 60), limpa(p.pagina, 200)]);
+  } finally {
+    trava.releaseLock();
+  }
+  return resposta('ok');
+}
+
+// Abrir a URL /exec no navegador mostra "ok": serve para testar se a implantação deu certo.
+function doGet() {
+  return resposta('ok');
+}
+
+function pegaAba() {
+  var planilha = SpreadsheetApp.getActiveSpreadsheet();
+  var aba = planilha.getSheetByName(ABA);
+  if (!aba) aba = planilha.insertSheet(ABA);
+  if (aba.getLastRow() === 0) {
+    aba.appendRow(COLUNAS);
+    aba.setFrozenRows(1);
+    aba.getRange(1, 1, 1, COLUNAS.length).setFontWeight('bold');
+  }
+  return aba;
+}
+
+// Corta o tamanho e impede que um texto vire fórmula na planilha (começando com = + - @).
+function limpa(v, max) {
+  var s = String(v || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+function resposta(t) {
+  return ContentService.createTextOutput(t).setMimeType(ContentService.MimeType.TEXT);
+}

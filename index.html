@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B10">
+<title>Meu 2027 · planner grátis</title>
+<meta name="description" content="Planner de 2027 grátis: hábitos, finanças, sonhos, treino e Instagram num só lugar. Use no celular, baixe o arquivo ou pegue o prompt.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meu 2027 · planner grátis">
+<meta property="og:description" content="Hábitos, finanças, sonhos, treino e Instagram num só lugar. Use no celular, baixe o arquivo ou pegue o prompt.">
+<meta property="og:image" content="https://fabriciomalheiros-art.github.io/planner-2027/midia/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="app/icones/icone-192.png">
+<link rel="stylesheet" href="app/fonts/fonts.css">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:26px 0 10px}
+.hero h1{font-size:clamp(36px,6vw,60px);font-weight:300;line-height:1.04;margin:16px 0 14px}
+.hero h1 em{font-style:normal;font-weight:700;background:linear-gradient(135deg,#fff,#C4B5FD);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.l{font-size:18px;color:#D4D4D8;margin:0 0 22px;max-width:520px}
+.lista{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:9px}
+.lista li{display:flex;gap:10px;align-items:flex-start;color:#E4E4E7}
+.lista svg{flex:none;width:20px;height:20px;margin-top:2px;stroke:#A78BFA;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.form h2{font-size:22px;font-weight:700}
+.form .btn{width:100%;margin-top:4px}
+.fotos{position:relative;min-height:560px}
+.fotos img{display:block;border-radius:24px;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(124,58,237,.18)}
+.fotos .pc{width:100%;height:auto}
+.fotos .cel{position:absolute;width:44%;height:auto;right:-4%;bottom:-6%;border-radius:28px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:56px 0 0}
+.tres h3{font-size:17px;margin:12px 0 6px}
+.tres p{margin:0;color:var(--muted);font-size:14.5px}
+.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(124,58,237,.18);border:1px solid rgba(167,139,250,.3)}
+.ic svg{width:22px;height:22px;stroke:#C4B5FD;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sec2{text-align:center;margin:60px 0 0}
+.sec2 h2{font-size:clamp(24px,4vw,34px);font-weight:300}
+.sec2 img{width:min(380px,100%);height:auto;margin:24px auto 0;display:block;border-radius:26px;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr;gap:28px}
+  .fotos{min-height:0;order:2}
+  .fotos .cel{display:none}
+  .tres{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="w">
+  <header class="top"><span class="logo">27</span><b>Meu 2027</b></header>
+
+  <section class="hero">
+    <div>
+      <span class="selo">Grátis · funciona no celular</span>
+      <h1>O seu ano inteiro <em>num só lugar.</em></h1>
+      <p class="l">Hábitos, finanças, sonhos, treino e Instagram, com nota do dia, histórico e metas que você acompanha toque a toque.</p>
+      <ul class="lista">
+        <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Use direto no navegador ou instale como app no celular</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Baixe o arquivo e tenha o planner offline</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Leve o prompt para criar o seu do zero no Claude</li>
+      </ul>
+
+      <form class="card form" id="f" novalidate style="margin-top:24px">
+        <h2>Receba o seu planner</h2>
+        <p class="peq" style="margin:6px 0 0">Preencha e o acesso abre na hora.</p>
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" type="text" autocomplete="given-name" maxlength="60" required placeholder="Seu primeiro nome">
+        <label for="email">Seu melhor e-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required placeholder="voce@email.com">
+        <label for="whats">WhatsApp (opcional)</label>
+        <input id="whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(11) 91234-5678">
+        <div class="hp" aria-hidden="true"><label for="site">Não preencha</label><input id="site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+        <label class="ck"><input id="ok" type="checkbox" required><span>Aceito receber o planner e conteúdos por e-mail. Posso sair quando quiser. Leia a <a href="privacidade.html">política de privacidade</a>.</span></label>
+        <button class="btn" id="enviar" type="submit">Quero o meu planner</button>
+        <p class="erro" id="erro" role="alert"></p>
+      </form>
+    </div>
+    <div class="fotos" aria-hidden="true">
+      <img class="pc" src="midia/app-computador.webp" width="1280" height="800" alt="">
+      <img class="cel" src="midia/app-celular.webp" width="430" height="932" alt="">
+    </div>
+  </section>
+
+  <section class="tres">
+    <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg></span><h3>Hoje</h3><p>Seus hábitos do dia, as 3 prioridades e a energia viram uma nota de 0 a 100.</p></div>
+    <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3.5-4 3 2.5L20 7"/></svg></span><h3>Finanças e sonhos</h3><p>Reserva, caixinhas, investimentos e quanto falta para cada sonho do ano.</p></div>
+    <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg></span><h3>Instagram e treino</h3><p>Meta de seguidores com o ritmo por semana, treinos e medalhas de sequência.</p></div>
+  </section>
+
+  <section class="sec2">
+    <h2>Feito para o <span class="serif">celular</span>.</h2>
+    <img src="midia/app-financas.webp" width="430" height="932" alt="Tela de finanças do planner no celular" loading="lazy">
+  </section>
+
+  <footer class="rod">
+    <p>Planner criado por <a href="https://www.instagram.com/fabriciomenezes.ia/" target="_blank" rel="noopener">Fabricio Menezes · @fabriciomenezes.ia</a></p>
+    <p><a href="privacidade.html">Política de privacidade</a></p>
+  </footer>
+</div>
+<script src="config.js"></script>
+<script>
+(function(){
+  var f = document.getElementById('f'), erro = document.getElementById('erro'), bt = document.getElementById('enviar');
+  var w = document.getElementById('whats');
+  w.addEventListener('input', function(){
+    var d = w.value.replace(/\D/g, '').slice(0, 13), o = d;
+    if (d.length > 2 && d.length <= 11) o = '(' + d.slice(0, 2) + ') ' + (d.length > 7 ? d.slice(2, d.length - 4) + '-' + d.slice(-4) : d.slice(2));
+    w.value = o;
+  });
+  function origem(){
+    var q = new URLSearchParams(location.search), u = q.get('utm_source') || q.get('origem');
+    if (u) return u.slice(0, 60);
+    try { return document.referrer ? new URL(document.referrer).hostname : 'direto'; } catch(e){ return 'direto'; }
+  }
+  f.addEventListener('submit', function(e){
+    e.preventDefault(); erro.textContent = '';
+    var nome = f.nome.value.trim(), email = f.email.value.trim(), whats = w.value.replace(/\D/g, '');
+    if (f.site.value) return; // robô
+    if (nome.length < 2) { erro.textContent = 'Escreva seu nome.'; f.nome.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { erro.textContent = 'Confira o e-mail.'; f.email.focus(); return; }
+    if (whats && (whats.length < 10 || whats.length > 13)) { erro.textContent = 'Confira o WhatsApp com DDD, ou deixe em branco.'; w.focus(); return; }
+    if (!document.getElementById('ok').checked) { erro.textContent = 'Marque a caixa para continuar.'; return; }
+    bt.disabled = true; bt.textContent = 'Enviando...';
+    var url = (window.PLANNER_CONFIG || {}).APPS_SCRIPT_URL || '';
+    var dados = new URLSearchParams({nome: nome, email: email, whatsapp: whats, origem: origem(), pagina: location.href.split('#')[0].slice(0, 200)});
+    var segue = function(){ try { sessionStorage.setItem('p27.nome', nome.split(' ')[0]); } catch(_){} location.href = 'obrigado.html'; };
+    if (!/^https:\/\/script\.google\.com\//.test(url)) { segue(); return; } // planilha ainda não ligada
+    var tempo = setTimeout(segue, 6000);
+    fetch(url, {method: 'POST', mode: 'no-cors', body: dados}).then(function(){ clearTimeout(tempo); segue(); }, function(){ clearTimeout(tempo); segue(); });
+  });
+})();
+</script>
+</body>
+</html>
