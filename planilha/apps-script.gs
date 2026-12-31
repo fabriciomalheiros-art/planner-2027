@@ -3,13 +3,15 @@
  * Como instalar: veja PASSOS.md (Extensões > Apps Script, colar, Implantar como app da Web).
  */
 var ABA = 'Leads';
-var COLUNAS = ['Data', 'Nome', 'E-mail', 'WhatsApp', 'Origem', 'Página'];
+var COLUNAS = ['Data', 'Nome', 'E-mail', 'WhatsApp', 'Consentimento', 'Origem', 'Página'];
 
 function doPost(e) {
   var p = (e && e.parameter) || {};
   var nome = limpa(p.nome, 60);
   var email = limpa(p.email, 120).toLowerCase();
   var whats = String(p.whatsapp || '').replace(/\D/g, '').slice(0, 13);
+  if (p.site) return resposta('ok'); // campo escondido preenchido: robô
+  if (p.consentimento !== 'sim') return resposta('sem consentimento');
   if (nome.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return resposta('invalido');
 
   var trava = LockService.getScriptLock();
@@ -23,7 +25,7 @@ function doPost(e) {
         if (String(emails[i][0]).toLowerCase() === email) return resposta('repetido');
       }
     }
-    aba.appendRow([new Date(), nome, email, whats, limpa(p.origem, 60), limpa(p.pagina, 200)]);
+    aba.appendRow([new Date(), nome, email, whats, 'sim', limpa(p.origem, 60), limpa(p.pagina, 200)]);
   } finally {
     trava.releaseLock();
   }

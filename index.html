@@ -72,7 +72,7 @@
         <label for="whats">WhatsApp (opcional)</label>
         <input id="whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(11) 91234-5678">
         <div class="hp" aria-hidden="true"><label for="site">Não preencha</label><input id="site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
-        <label class="ck"><input id="ok" type="checkbox" required><span>Aceito receber o planner e conteúdos por e-mail. Posso sair quando quiser. Leia a <a href="privacidade.html">política de privacidade</a>.</span></label>
+        <label class="ck"><input id="ok" type="checkbox" required><span>Aceito receber o planner e conteúdos sobre IA por e-mail (e no WhatsApp, se eu informar). Posso sair quando quiser. Leia a <a href="privacidade.html">política de privacidade</a>.</span></label>
         <button class="btn" id="enviar" type="submit">Quero o meu planner</button>
         <p class="erro" id="erro" role="alert"></p>
       </form>
@@ -124,7 +124,7 @@
     if (!document.getElementById('ok').checked) { erro.textContent = 'Marque a caixa para continuar.'; return; }
     bt.disabled = true; bt.textContent = 'Enviando...';
     var url = (window.PLANNER_CONFIG || {}).APPS_SCRIPT_URL || '';
-    var dados = new URLSearchParams({nome: nome, email: email, whatsapp: whats, origem: origem(), pagina: location.href.split('#')[0].slice(0, 200)});
+    var dados = new URLSearchParams({nome: nome, email: email, whatsapp: whats, consentimento: 'sim', origem: origem(), pagina: location.href.split('#')[0].slice(0, 200)});
     var segue = function(){ try { sessionStorage.setItem('p27.nome', nome.split(' ')[0]); } catch(_){} location.href = 'obrigado.html'; };
     if (!/^https:\/\/script\.google\.com\//.test(url)) { segue(); return; } // planilha ainda não ligada
     var tempo = setTimeout(segue, 6000);
