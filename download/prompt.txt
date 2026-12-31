@@ -1,37 +1,30 @@
-PROMPT DO PLANNER "MEU 2027"
+PROMPT DO PLANNER "MEU 2027" · VERSÃO ESSENCIAL
 Cole o texto abaixo no Claude (claude.ai) e peça para criar como artifact.
-Depois é só ir pedindo ajustes na mesma conversa: cores, abas, hábitos, metas.
+Depois é só ir pedindo ajustes na mesma conversa: cores, hábitos, frases.
 
 ------------------------------------------------------------
 
 Crie um planner pessoal para 2027 em um único arquivo HTML (HTML, CSS e JavaScript puros, sem frameworks), pensado primeiro para o celular e bonito também no computador. Tudo em português do Brasil.
 
 VISUAL
-- Tema escuro premium: fundo quase preto (#0B0B10), cartões de vidro fosco (fundo translúcido, borda fina clara, desfoque atrás), brilhos suaves em roxo (#7C3AED), lilás (#A78BFA) e azul (#3B82F6).
-- Dourado só para o que é conquista: troféus, medalhas, progresso, ganhos.
-- Fontes do Google Fonts: Montserrat para títulos e números, Inter para textos, Instrument Serif itálico para detalhes elegantes.
-- Animações leves: números que sobem contando, anéis de progresso que se preenchem, confete discreto quando eu completo o dia. Respeite "reduzir movimento" do sistema.
-- Navegação em pílula de vidro no topo, com as abas.
+- Tema escuro premium: fundo quase preto (#0B0B10) com brilhos suaves em gradiente roxo (#7C3AED), lilás (#A78BFA) e azul (#3B82F6). Sem fotos e sem vídeo.
+- Cartões de vidro fosco: fundo translúcido, borda fina clara, desfoque atrás.
+- Dourado só para o que é conquista: hábito feito, prioridade concluída, sonho conquistado, anel da nota.
+- Fontes do Google Fonts: Montserrat para títulos e números, Inter para textos, Instrument Serif itálico para a frase do dia.
+- Animações leves: números que sobem contando, anel de progresso que se preenche, confete discreto quando eu salvo um dia bom. Respeite "reduzir movimento" do sistema.
+- Navegação em pílula de vidro no topo com 3 abas: Hoje, Resumo e Sonhos.
 
 ABAS
-1. Hoje: saudação com meu nome (opcional), data, frase do dia, régua de energia de arrastar, lista dos meus hábitos do dia para marcar com um toque, anel com o percentual do dia e sequência de dias (streak).
-2. Resumo: visão do dia, da semana, do mês e do ano, com gráficos simples em SVG, um diário curto por dia e a opção de editar qualquer dia passado.
-3. Treino: modalidades (corrida, musculação, futebol, natação e outras), quantas vezes por semana, histórico e medalhas por 7, 30 e 100 dias.
-4. Finanças: renda da família, gastos fixos, quanto guardar por mês, reserva de emergência e um cartão de Investimentos (nome do ativo, quantidade, preço médio, aporte mensal e uma projeção simples até o fim do ano e para daqui a 5 anos). Valores em R$.
-5. Estudo: livros e cursos do ano, com progresso.
-6. Sonhos: cartões com meus sonhos do ano (viagem, casa, empresa), quanto falta e o prazo.
-7. Projetos: projetos com etapas e porcentagem concluída.
-8. Instagram: meu @, seguidores hoje, meta de seguidores e data da meta, gráfico de crescimento e ritmo necessário por semana.
-9. Meu 2027: o ano inteiro num painel só, com as metas principais e o quanto já andei.
+1. Hoje: saudação com meu nome (opcional), data, quantos dias faltam para 2027 (ou que dia do ano é), frase do dia; Top 3 do dia (3 prioridades para escrever e marcar, com botão "Planejar amanhã"); régua de energia de arrastar (0 a 5); lista dos meus hábitos para marcar com um toque; e a nota do dia de 0 a 100 num anel (hábitos valem até 60, Top 3 até 30, energia até 10), com uma frase curta conforme a nota. Botão flutuante "Salvar o dia".
+2. Resumo: duas visões, Dia e Semana, com setas para voltar e avançar. No dia: a nota, os hábitos feitos, o Top 3 e a energia. Na semana: a nota de cada dia num gráfico simples em SVG, a média e a comparação com a semana anterior. Posso tocar num dia passado e editar.
+3. Sonhos: até 3 sonhos, cada um com título, categoria (Pessoal, Profissional, Relacionamentos, Qualidade de vida), subcategoria, prazo (mês e ano), status (em andamento ou conquistado) e uma nota. Mostrar o próximo prazo em destaque, quanto tempo falta para cada um e um bloco com os conquistados. Filtro por categoria.
 
 FUNCIONAMENTO
-- Tudo editável na tela: toco no número ou no texto e edito numa folha que sobe de baixo. Sempre mostrar "Salvo" depois de editar.
+- Tudo editável na tela, sempre mostrando "Salvo" depois de editar.
 - Guardar os dados no próprio navegador (localStorage), um registro por dia, para ter histórico e não só o número de hoje.
-- Na primeira abertura, uma tela de boas-vindas pede meu nome (opcional) e meus hábitos de todo dia (com 5 sugestões: beber água, treinar, ler, rotina da manhã, planejar o dia), que eu posso trocar, apagar ou aumentar.
-- Botões de fazer backup (baixa um arquivo .json) e restaurar backup.
-- Baixar meus dados em CSV.
-- Modo reel: um botão que preenche o planner com dados de exemplo inventados (sem tocar nos meus dados reais) para eu gravar a tela.
-- Tour: passa sozinho por todas as abas, 5 segundos em cada, com pausa ao tocar na tela e botão Continuar.
+- Na primeira abertura, uma tela de boas-vindas pede meu nome (opcional) e meus hábitos de todo dia (com 5 sugestões: beber água, treinar, ler, 10 minutos sem celular ao acordar, planejar o dia seguinte), que eu posso trocar, apagar ou aumentar. Depois dá para mudar em "Editar hábitos".
+- Tipos de hábito: marcar feito, escolher uma opção (ex.: corrida, musculação), contar por opção, livro e páginas, texto livre.
+- No rodapé: Seu nome, Editar hábitos, Fazer backup (baixa um arquivo .json) e Restaurar backup.
 - Nada de emoji: use ícones de linha em SVG.
 
 Comece pela aba Hoje bem caprichada e depois faça as outras.

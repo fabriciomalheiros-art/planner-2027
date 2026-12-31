@@ -2,18 +2,19 @@
 """Gera os dois builds do planner a partir de src/planner.html.
 
   app/index.html                  PWA: fontes locais, manifest, service worker, imagens em app/img
-  download/meu-planner-2027.html  arquivo único e leve: sem vídeo e sem fotos, artes pequenas embutidas
+  download/meu-planner-2027.html  arquivo único e leve, sem nenhuma imagem
 
+Versão Essencial (grátis): Hoje, Resumo (dia e semana) e Sonhos (até 3).
 Uso: python3 tools/build.py [--esbuild caminho/do/esbuild]
-Precisa de Pillow (pip install pillow). O esbuild é opcional: sem ele o download sai sem minificar.
+O esbuild é opcional: sem ele o download sai sem minificar (npx esbuild também serve).
 """
-import base64, io, json, os, re, shutil, subprocess, sys
+import json, os, re, shutil, subprocess, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(RAIZ, 'src', 'planner.html')
 APP = os.path.join(RAIZ, 'app')
 DL = os.path.join(RAIZ, 'download')
-VERSAO = '2027.1'
+VERSAO = '2027.2'
 
 GOOGLE = re.compile(r'<link rel="preconnect"[^>]*>\n<link rel="preconnect"[^>]*>\n<link href="https://fonts\.googleapis\.com[^>]*>\n')
 
@@ -52,9 +53,7 @@ def build_app(s):
     s = troca(s, '</body>', sw)
     open(os.path.join(APP, 'index.html'), 'w', encoding='utf-8').write(s)
 
-    lista = arquivos_app()
-    # o vídeo fica fora do cache inicial (1 MB): entra no cache na primeira vez que tocar
-    pre = ['./'] + [p for p in lista if not p.endswith('.mp4')]
+    pre = ['./'] + arquivos_app()
     sw_js = f"""// service worker do Meu 2027: guarda o app para abrir sem internet
 const CACHE = 'meu2027-{VERSAO}';
 const PRE = {json.dumps(pre, ensure_ascii=False)};
@@ -62,27 +61,19 @@ self.addEventListener('install', e => {{ e.waitUntil(caches.open(CACHE).then(c =
 self.addEventListener('activate', e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); }});
 self.addEventListener('fetch', e => {{
   const r = e.request;
-  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin || r.headers.has('range')) return;
+  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   if (r.mode === 'navigate') {{
     e.respondWith(fetch(r).then(res => {{ const c = res.clone(); caches.open(CACHE).then(k => k.put('./', c)); return res; }}).catch(() => caches.match('./')));
     return;
   }}
   e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => {{
-    if (res.ok && res.type === 'basic' && !r.url.endsWith('.mp4')) {{ const c = res.clone(); caches.open(CACHE).then(k => k.put(r, c)); }}
+    if (res.ok && res.type === 'basic') {{ const c = res.clone(); caches.open(CACHE).then(k => k.put(r, c)); }}
     return res;
   }})));
 }});
 """
     open(os.path.join(APP, 'sw.js'), 'w', encoding='utf-8').write(sw_js)
     return os.path.getsize(os.path.join(APP, 'index.html'))
-
-
-def data_uri(caminho, lado):
-    from PIL import Image
-    im = Image.open(caminho).convert('RGBA')
-    im.thumbnail((lado, lado), Image.LANCZOS)
-    b = io.BytesIO(); im.save(b, 'WEBP', quality=72, method=6)
-    return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
 
 
 def esb(codigo, loader, esbuild):
@@ -94,24 +85,8 @@ def esb(codigo, loader, esbuild):
 
 
 def build_download(s, esbuild):
-    s = troca(s, 'const LEVE = false;', 'const LEVE = true;')
-    arq = {}
-    for pasta, lado in (('objetos', 64), ('conquistas', 96)):
-        d = os.path.join(APP, 'img', pasta)
-        for f in sorted(os.listdir(d)):
-            if f.endswith('.webp'):
-                arq[f'img/{pasta}/{f}'] = data_uri(os.path.join(d, f), lado)
-    s = troca(s, 'const ARQ = {};', 'const ARQ = ' + json.dumps(arq, separators=(',', ':')) + ';')
-    # fotos viram gradientes
-    s = troca(s, 'url(img/fundo.jpg) center/cover no-repeat,',
-              'linear-gradient(160deg,#17122b 0%,#0B0B10 58%,#0e1528 100%),')
-    s = troca(s, 'url(img/pico.jpg) center/cover no-repeat',
-              'radial-gradient(70% 90% at 80% 20%,rgba(124,58,237,.55),transparent 70%),linear-gradient(135deg,#231a47,#101425)')
-    s = troca(s, '#0B0B10 url(img/video/fundo-poster.webp) center/cover no-repeat',
-              'radial-gradient(80% 60% at 70% 8%,rgba(124,58,237,.38),transparent 70%),radial-gradient(60% 50% at 10% 90%,rgba(59,130,246,.22),transparent 70%),#0B0B10', 2)
-    s = troca(s, "v.src = 'img/video/fundo-montanha-loop.mp4';", "v.src = LEVE ? '' : 'img/video/fundo-montanha-loop.mp4';")
-    if re.search(r'img/(fundo|pico|lua|sonhos/[a-z])', s.replace("'img/sonhos/' + k", '')):
-        raise SystemExit('build: sobrou foto no arquivo leve')
+    if re.search(r'img/|\.mp4|\.jpg', s):
+        raise SystemExit('build: sobrou imagem no arquivo leve')
 
     # minifica CSS e JS (o HTML do corpo é pequeno)
     s = re.sub(r'<style>(.*?)</style>', lambda m: '<style>' + esb(m.group(1), 'css', esbuild) + '</style>', s, flags=re.S)
