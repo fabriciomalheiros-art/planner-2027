@@ -478,6 +478,16 @@ body.hold .wrap{visibility:hidden}
 .upsell>svg{flex:none;width:22px;height:22px;fill:none;stroke:#A78BFA;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
 .upsell b{display:block;font-family:var(--font-h);font-weight:600;font-size:15px;color:#fff;margin-bottom:3px}
 .upsell span{font-size:13.5px;color:var(--muted);line-height:1.45}
+.ir{display:inline-flex;margin-top:10px;padding:9px 16px;border-radius:99px;background:var(--grad);color:#fff;font-weight:600;font-size:13.5px;text-decoration:none;box-shadow:0 6px 20px rgba(124,58,237,.4)}
+.ir:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sn-meta{margin-top:6px;font-size:12.5px;color:var(--muted)}
+.sn-meta b{color:var(--txt,#F5F5F7);font-weight:600}
+.trava{margin:0 0 12px 44px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(124,58,237,.16),rgba(59,130,246,.10));border:1px solid rgba(167,139,250,.32)}
+.trava-h{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--lilas,#A78BFA);font-weight:600}
+.trava-h svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trava-v{display:inline-block;margin:8px 0 6px;font-family:var(--font-h);font-size:26px;font-weight:300;letter-spacing:-.02em;color:#fff;filter:blur(7px);user-select:none;-webkit-user-select:none}
+.trava p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+@media (max-width:560px){.trava{margin-left:0}}
 .compl{display:grid;gap:16px}
 .compl-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .compl-l li{display:flex;gap:10px;align-items:flex-start}
@@ -745,7 +755,7 @@ function buildTabs(){
   c.appendChild(svg('mais')); c.appendChild(el('span','','Completo'));
   c.addEventListener('click', verCompleto); tabsEl.appendChild(c);
 }
-// o que a versão completa tem a mais (sem preço: o contato é pelo Instagram)
+// o que a versão completa tem a mais (o botão leva à página do Meu 2027 Completo)
 const COMPLETO = [
   ['Finanças','renda, gastos, metas e quanto guardar por mês'],
   ['Treino com medalhas','plano da semana, contagem e conquistas de 7, 30 e 100 dias'],
@@ -755,13 +765,14 @@ const COMPLETO = [
   ['Diário do mês e do ano','calendário, mapa do ano e sequência'],
   ['Modo reel','dados de exemplo para gravar o app sem mostrar os seus'],
   ['Artes 3D','troféus, medalhas e capas dos sonhos'],
-  ['No celular e no computador','os mesmos dados nos dois']
+  ['Sonhos com planejamento financeiro','sem limite de sonhos e quanto guardar por mês para cada um'],
+  ['Exportação para planilha','seus registros em CSV para abrir no Excel ou no Google Planilhas']
 ];
 function verCompleto(){
   const root = el('div','compl'), ul = el('ul','compl-l');
   COMPLETO.forEach(([t, s]) => { const li = el('li'); li.appendChild(svg('check')); const tx = el('div'); tx.append(el('b','',t), el('span','',s)); li.appendChild(tx); ul.appendChild(li); });
   root.appendChild(ul);
-  root.appendChild(avisoCompleto('Quer a versão completa?'));
+  root.appendChild(avisoCompleto('Quer a versão completa?', 'app-cartao'));
   const bar = el('div','frm-act'); bar.appendChild(btn('Fechar','plan', closeSheet)); root.appendChild(bar);
   openSheet('Versão completa', 'Você está na Essencial: Hoje, Resumo e Sonhos.', root);
 }
@@ -1114,25 +1125,38 @@ const precisaAtencao = s => s.status !== 'conquistado' && ymOk(s.prazo) && meses
 const catOk = c => CATS.some(x => x[0] === c) ? c : 'PE';
 // versão Essencial: até 3 sonhos (contando os conquistados); a completa não tem limite
 const MAX_SONHOS = 3;
-const CONTA_IG = '@fabriciomenezes.ia';
-function avisoCompleto(txt){
+// link absoluto: funciona igual no app, no site e no arquivo baixado
+const LINK_COMPLETO = 'https://fabriciomalheiros-art.github.io/planner-2027/completo.html';
+function linkCompleto(origem){
+  const a = el('a','ir','Conhecer o Meu 2027 Completo'); a.href = LINK_COMPLETO + '?origem=' + origem; a.target = '_blank'; a.rel = 'noopener'; return a;
+}
+function avisoCompleto(txt, origem){
   const b = el('div','upsell'); b.appendChild(svg('mais'));
-  const t = el('div'); t.append(el('b','',txt), el('span','', 'Fale com ' + CONTA_IG + ' no Instagram.'));
+  const t = el('div'); t.append(el('b','',txt), el('span','', 'Todas as abas, finanças, treino e sonhos sem limite.'), el('br'), linkCompleto(origem || 'app-sonhos'));
   b.appendChild(t); return b;
+}
+const CADEADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const brl0 = v => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(v);
+// gancho: quanto guardar por mês fica na versão completa (o número mostrado é falso e borrado)
+function travaSonho(){
+  const b = el('div','trava'); const h = el('div','trava-h'); h.innerHTML = CADEADO; h.appendChild(el('span','','Quanto preciso guardar por mês?'));
+  const v = el('div','trava-v','R$ 0.000'); v.setAttribute('aria-hidden','true');
+  b.append(h, v, el('p','','Desbloqueie o planejamento financeiro e acompanhe sua evolução até realizar esse sonho.'), linkCompleto('app-sonhos'));
+  return b;
 }
 function viewSonhos(){
   const D = dataOf('sonhos'), ed = ui.ed.sonhos, itens = arr(D && D.itens);
   const root = el('div','grid');
   const and = itens.filter(s => s.status !== 'conquistado'), conq = itens.filter(s => s.status === 'conquistado');
-  const fields = [{k:'titulo',l:'Sonho',req:true,w:true,max:120},{k:'cat',l:'Categoria',t:'select',o:CATS.map(c => [c[0], c[0] + ' · ' + c[1]])},{k:'sub',l:'Subcategoria',max:40,ph:'Ex.: Viagens'},{k:'prazo',l:'Prazo',t:'month'},{k:'status',l:'Status',t:'select',o:[['andamento','Em andamento'],['conquistado','Conquistado']]},{k:'nota',l:'Nota',t:'area',w:true,max:240}];
-  const save = id => v => { if (!id && arr(dataOf('sonhos') && dataOf('sonhos').itens).length >= MAX_SONHOS) { ui.sonLim = true; closeEd('sonhos'); return; } commit('sonhos','sonhos', d => { if (!Array.isArray(d.itens)) d.itens = []; if (!id && d.itens.length >= MAX_SONHOS) return; upsert(d.itens, id, o => { o.titulo = v.titulo; o.cat = v.cat; o.sub = v.sub || ''; o.prazo = ymOk(v.prazo) ? v.prazo : ''; o.nota = v.nota || ''; o.status = v.status; }); }); };
+  const fields = [{k:'titulo',l:'Sonho',req:true,w:true,max:120},{k:'cat',l:'Categoria',t:'select',o:CATS.map(c => [c[0], c[0] + ' · ' + c[1]])},{k:'sub',l:'Subcategoria',max:40,ph:'Ex.: Viagens'},{k:'prazo',l:'Prazo',t:'month'},{k:'valor',l:'Quanto custa (R$, opcional)',t:'number',min:0,ph:'Ex.: 12000'},{k:'status',l:'Status',t:'select',o:[['andamento','Em andamento'],['conquistado','Conquistado']]},{k:'nota',l:'Nota',t:'area',w:true,max:240}];
+  const save = id => v => { if (!id && arr(dataOf('sonhos') && dataOf('sonhos').itens).length >= MAX_SONHOS) { ui.sonLim = true; closeEd('sonhos'); return; } commit('sonhos','sonhos', d => { if (!Array.isArray(d.itens)) d.itens = []; if (!id && d.itens.length >= MAX_SONHOS) return; upsert(d.itens, id, o => { o.titulo = v.titulo; o.cat = v.cat; o.sub = v.sub || ''; o.prazo = ymOk(v.prazo) ? v.prazo : ''; o.nota = v.nota || ''; o.status = v.status; if (isNum(v.valor) && v.valor > 0) o.valor = Math.round(v.valor * 100) / 100; else delete o.valor; }); }); };
   const cheio = itens.length >= MAX_SONHOS;
 
   // topo: filtro e adicionar
   const top = el('div','sech'); const chips = el('div','chips'); chips.style.margin = '0';
   [['all','Todos']].concat(CATS.map(c => [c[0], c[0]])).forEach(([k,t]) => { const p = btn(t,'pill' + (ui.fSon === k ? ' on' : ''), () => { ui.fSon = k; sched(); }); p.style.padding = '8px 14px'; p.setAttribute('aria-pressed', ui.fSon === k ? 'true' : 'false'); if (k !== 'all') p.title = CATS.find(c => c[0] === k)[1]; chips.appendChild(p); });
   top.append(chips, btn('+ Sonho','plan pri', () => { if (cheio) { ui.sonLim = true; ui.ed.sonhos = null; sched(); } else { ui.sonLim = false; openEd('sonhos','new'); } })); root.appendChild(top);
-  if (cheio && ui.sonLim) { const c = card(0); c.appendChild(avisoCompleto('Na versão completa você tem sonhos ilimitados')); root.appendChild(c); }
+  if (cheio && ui.sonLim) { const c = card(0); c.appendChild(avisoCompleto('Na versão completa você tem sonhos ilimitados', 'app-sonhos')); root.appendChild(c); }
   if (!cheio) ui.sonLim = false;
   if (ed === 'new' && !cheio) { const c = card(0,'Novo sonho', true); c.appendChild(formEl(fields, {cat:ui.fSon !== 'all' ? ui.fSon : 'PE', status:'andamento'}, save(null), () => closeEd('sonhos'), null, 'Adicionar')); root.appendChild(c); }
 
@@ -1160,6 +1184,7 @@ function viewSonhos(){
     const m = el('div','it-main'); m.appendChild(el('div','ttl', str(s.titulo,'Sonho')));
     const cs = el('div','chips2'); cs.appendChild(chipEl(catOk(s.cat),'ln')); if (s.sub) cs.appendChild(chipEl(str(s.sub))); m.appendChild(cs);
     if (s.nota) m.appendChild(el('div','sb', str(s.nota)));
+    if (isNum(s.valor) && s.valor > 0) { const mt = el('div','sn-meta','meta '); mt.appendChild(el('b','', brl0(s.valor))); m.appendChild(mt); }
     if (!done && precisaAtencao(s)) { r.classList.add('alerta'); m.appendChild(el('div','atn','precisa de atenção')); }
     if (id) openable(m, () => openEd('sonhos', id));
     if (done) { r.classList.add('ganho'); r.appendChild(seloEl()); r.appendChild(m); const rr = el('div','sn-r'); rr.appendChild(el('div','d', ymOk(s.prazo) ? prazoTxt(s.prazo) : '')); r.appendChild(rr); }
@@ -1175,8 +1200,8 @@ function viewSonhos(){
     const box = el('div','lst');
     arrS.sort((a,b) => ymKey(a.prazo) - ymKey(b.prazo)).forEach(s => {
       const id = str(s.id);
-      if (ed === id && id) box.appendChild(formEl(fields, {titulo:str(s.titulo), cat:catOk(s.cat), sub:str(s.sub), prazo:ymOk(s.prazo) ? s.prazo : '', status:s.status === 'conquistado' ? 'conquistado' : 'andamento', nota:str(s.nota)}, save(id), () => closeEd('sonhos'), () => commit('sonhos','sonhos', d => removeBy(d.itens || [], id))));
-      else box.appendChild(row(s, done));
+      if (ed === id && id) box.appendChild(formEl(fields, {titulo:str(s.titulo), cat:catOk(s.cat), sub:str(s.sub), prazo:ymOk(s.prazo) ? s.prazo : '', valor:isNum(s.valor) ? s.valor : '', status:s.status === 'conquistado' ? 'conquistado' : 'andamento', nota:str(s.nota)}, save(id), () => closeEd('sonhos'), () => commit('sonhos','sonhos', d => removeBy(d.itens || [], id))));
+      else { box.appendChild(row(s, done)); if (!done && isNum(s.valor) && s.valor > 0) box.appendChild(travaSonho()); }
     });
     return box;
   };

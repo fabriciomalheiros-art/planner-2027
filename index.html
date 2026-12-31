@@ -27,6 +27,15 @@
 .lista svg{flex:none;width:20px;height:20px;margin-top:2px;stroke:#A78BFA;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .form h2{font-size:22px;font-weight:700}
 .form .btn{width:100%;margin-top:4px}
+.seg{border:0;margin:16px 0 0;padding:0;min-width:0}
+.seg legend{font-size:14px;color:var(--muted);margin:0 0 8px;padding:0}
+.seg legend small{color:#71717A}
+.seg-op{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg-op label{margin:0;display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:12px;border:1px solid var(--borda);background:rgba(0,0,0,.25);color:#E4E4E7;font-size:13.5px;line-height:1.3;cursor:pointer;transition:border-color .15s,background .15s}
+.seg-op input{position:absolute;opacity:0;pointer-events:none}
+.seg-op label:has(input:checked){border-color:var(--lilas);background:rgba(124,58,237,.18);color:#fff}
+.seg-op label:has(input:focus-visible){box-shadow:0 0 0 3px rgba(167,139,250,.35)}
+@media (max-width:420px){.seg-op{grid-template-columns:1fr}}
 .fotos{position:relative;min-height:560px}
 .fotos img{display:block;border-radius:24px;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(124,58,237,.18)}
 .fotos .pc{width:100%;height:auto}
@@ -71,6 +80,15 @@
         <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required placeholder="voce@email.com">
         <label for="whats">WhatsApp (opcional)</label>
         <input id="whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(11) 91234-5678">
+        <fieldset class="seg">
+          <legend>Você gostaria de aprender a criar ferramentas como esta com IA? <small>(opcional)</small></legend>
+          <div class="seg-op">
+            <label><input type="radio" name="interesse" value="pessoal">Sim, para uso pessoal</label>
+            <label><input type="radio" name="interesse" value="negocio">Sim, para o meu negócio</label>
+            <label><input type="radio" name="interesse" value="clientes">Sim, para oferecer aos meus clientes</label>
+            <label><input type="radio" name="interesse" value="so-planner">Quero apenas usar o planner</label>
+          </div>
+        </fieldset>
         <div class="hp" aria-hidden="true"><label for="site">Não preencha</label><input id="site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
         <label class="ck"><input id="ok" type="checkbox" required><span>Aceito receber o planner e conteúdos sobre IA por e-mail (e no WhatsApp, se eu informar). Posso sair quando quiser. Leia a <a href="privacidade.html">política de privacidade</a>.</span></label>
         <button class="btn" id="enviar" type="submit">Quero o meu planner</button>
@@ -96,7 +114,7 @@
 
   <footer class="rod">
     <p>Planner criado por <a href="https://www.instagram.com/fabriciomenezes.ia/" target="_blank" rel="noopener">Fabricio Menezes · @fabriciomenezes.ia</a></p>
-    <p><a href="privacidade.html">Política de privacidade</a></p>
+    <p><a href="completo.html?origem=site-rodape">Conheça o Meu 2027 Completo</a> · <a href="privacidade.html">Política de privacidade</a></p>
   </footer>
 </div>
 <script src="config.js"></script>
@@ -104,6 +122,7 @@
 (function(){
   var f = document.getElementById('f'), erro = document.getElementById('erro'), bt = document.getElementById('enviar');
   var w = document.getElementById('whats');
+  var INTERESSES = ['pessoal', 'negocio', 'clientes', 'so-planner'];
   w.addEventListener('input', function(){
     var d = w.value.replace(/\D/g, '').slice(0, 13), o = d;
     if (d.length > 2 && d.length <= 11) o = '(' + d.slice(0, 2) + ') ' + (d.length > 7 ? d.slice(2, d.length - 4) + '-' + d.slice(-4) : d.slice(2));
@@ -124,7 +143,8 @@
     if (!document.getElementById('ok').checked) { erro.textContent = 'Marque a caixa para continuar.'; return; }
     bt.disabled = true; bt.textContent = 'Enviando...';
     var url = (window.PLANNER_CONFIG || {}).APPS_SCRIPT_URL || '';
-    var dados = new URLSearchParams({nome: nome, email: email, whatsapp: whats, consentimento: 'sim', origem: origem(), pagina: location.href.split('#')[0].slice(0, 200)});
+    var esc = f.querySelector('input[name=interesse]:checked'), interesse = esc && INTERESSES.indexOf(esc.value) >= 0 ? esc.value : '';
+    var dados = new URLSearchParams({nome: nome, email: email, whatsapp: whats, consentimento: 'sim', origem: origem(), pagina: location.href.split('#')[0].slice(0, 200), interesse: interesse});
     var segue = function(){ try { sessionStorage.setItem('p27.nome', nome.split(' ')[0]); } catch(_){} location.href = 'obrigado.html'; };
     if (!/^https:\/\/script\.google\.com\//.test(url)) { segue(); return; } // planilha ainda não ligada
     var tempo = setTimeout(segue, 6000);

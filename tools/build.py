@@ -14,7 +14,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(RAIZ, 'src', 'planner.html')
 APP = os.path.join(RAIZ, 'app')
 DL = os.path.join(RAIZ, 'download')
-VERSAO = '2027.2'
+VERSAO = '2027.3'
 
 GOOGLE = re.compile(r'<link rel="preconnect"[^>]*>\n<link rel="preconnect"[^>]*>\n<link href="https://fonts\.googleapis\.com[^>]*>\n')
 

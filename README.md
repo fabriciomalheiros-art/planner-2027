@@ -8,8 +8,9 @@ Site: https://fabriciomalheiros-art.github.io/planner-2027/
 
 | Caminho | O que é |
 |---|---|
-| `index.html` | página de captura (nome, e-mail, WhatsApp opcional) |
+| `index.html` | página de captura (nome, e-mail, WhatsApp opcional, interesse em criar ferramentas com IA) |
 | `obrigado.html` | entrega: abrir o app, baixar o arquivo, copiar o prompt |
+| `completo.html` | página de venda do Meu 2027 Completo (botão lê `HOTMART_URL` em `config.js`; "Em breve" enquanto não houver link) |
 | `privacidade.html` | política de privacidade |
 | `config.js` | URL do Apps Script que grava os cadastros |
 | `app/` | o planner como app (PWA): instala no celular e abre sem internet |
